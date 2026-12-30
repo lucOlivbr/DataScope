@@ -377,11 +377,16 @@ if valor_brasil is None:
 else:
     diferenca = valor_lider - valor_brasil
 
-    if abs(diferenca) < 0.01:
+    if nome_lider == "Brasil":
         mensagem = (
-            f"Em {ano}, o Brasil liderou ou empatou "
-            f"na seleção, com {valor_brasil:.2f}% "
-            "da população utilizando a internet."
+            f"Em {ano}, o Brasil atingiu o maior percentual "
+            f"da seleção, com {valor_brasil:.2f}%."
+        )
+    elif abs(diferenca) < 0.01:
+        mensagem = (
+            f"Em {ano}, o maior percentual da seleção foi "
+            f"de {valor_lider:.2f}% ({nome_lider}). "
+            f"O Brasil, como referência, registrou {valor_brasil:.2f}%."
         )
     elif diferenca > 0:
         mensagem = (

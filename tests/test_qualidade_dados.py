@@ -39,6 +39,19 @@ class QualidadeDadosTests(unittest.TestCase):
                 dados.loc[0, COLUNAS[2]] = valor
                 validar_dados(dados)
 
+    def test_rejeita_booleanos_antes_da_conversao_numerica(self):
+        for valores in ([True, 45.0], [0, False], pd.Series([False, True], dtype="boolean")):
+            with self.subTest(valores=valores):
+                dados = self.base()
+                dados[COLUNAS[2]] = valores
+                with self.assertRaisesRegex(ValueError, "Percentual inválido"):
+                    validar_dados(dados)
+
+    def test_zero_e_um_numericos_nao_sao_booleanos(self):
+        dados = self.base()
+        dados[COLUNAS[2]] = [0, 1]
+        self.assertEqual(validar_dados(dados)[COLUNAS[2]].tolist(), [1.0, 0.0])
+
     def test_rejeita_anos_invalidos(self):
         for ano in (1999, 2025, 2023.5, "inválido", float("inf")):
             with self.subTest(ano=ano), self.assertRaisesRegex(ValueError, "Ano inválido"):
